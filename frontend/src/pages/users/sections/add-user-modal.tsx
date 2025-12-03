@@ -23,7 +23,7 @@ export function AddUserModal() {
         updateUser,
     } = useUserStore()
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
 
         try {
@@ -32,20 +32,16 @@ export function AddUserModal() {
 
             if (editingUser) {
                 // Update existing user
-                updateUser(editingUser.id, { ...validatedData, id: editingUser.id })
+                await updateUser(editingUser._id, validatedData)
             } else {
                 // Add new user
-                const newUser = {
-                    ...validatedData,
-                    id: crypto.randomUUID(), // Generate unique ID
-                }
-                addUser(newUser)
+                await addUser(validatedData)
             }
 
             // Close modal and reset form
             toggleModal(false)
             resetForm()
-        } catch (error) {
+        } catch (error: any) {
             if (error instanceof ZodError) {
                 // Convert Zod errors to our error format
                 const formErrors: Record<string, string> = {}
@@ -55,6 +51,9 @@ export function AddUserModal() {
                     }
                 })
                 setErrors(formErrors)
+            } else {
+                // Handle API errors
+                setErrors({ submit: error.message || "Failed to save user" })
             }
         }
     }

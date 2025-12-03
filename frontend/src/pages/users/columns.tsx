@@ -67,7 +67,7 @@ export const columns: ColumnDef<User>[] = [
 
             const handleDelete = () => {
                 if (window.confirm(`Are you sure you want to delete ${user.firstName} ${user.lastName}?`)) {
-                    deleteUser(user.id)
+                    deleteUser(user._id)
                 }
             }
 

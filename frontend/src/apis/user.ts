@@ -1,7 +1,7 @@
 import api from '@/libs/axios'
 import { UserFormData } from '@/schemas/userSchema'
 
-export type User = UserFormData & { id: string }
+export type User = UserFormData & { _id: string }
 
 export async function fetchUsers(): Promise<User[]> {
 	const base = import.meta.env.VITE_API_BASE_URL ?? ''

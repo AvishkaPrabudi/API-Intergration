@@ -1,3 +1,5 @@
+"use client"
+import { useEffect } from "react"
 import { columns } from "./columns"
 import { DataTable } from "@/components/customUi/data-table"
 import {
@@ -13,7 +15,11 @@ import { useUserStore } from "@/stores/useUserStore"
 import { AddUserModal } from "./sections/add-user-modal"
 
 export function UsersTable() {
-    const { users, toggleModal } = useUserStore()
+    const { users, toggleModal, fetchUsers, loading } = useUserStore()
+
+    useEffect(() => {
+        fetchUsers()
+    }, [])
 
     return (
         <div className="container mx-auto py-10">
@@ -36,12 +42,16 @@ export function UsersTable() {
                     </div>
                 </CardHeader>
                 <CardContent>
-                    <DataTable
-                        columns={columns}
-                        data={users}
-                        filterKey="email"
-                        filterLabel="Filter Email"
-                    />
+                    {loading ? (
+                        <div className="text-center py-10">Loading users...</div>
+                    ) : (
+                        <DataTable
+                            columns={columns}
+                            data={users}
+                            filterKey="email"
+                            filterLabel="Filter Email"
+                        />
+                    )}
                 </CardContent>
             </Card>
             <AddUserModal />
